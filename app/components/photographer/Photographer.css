@@ -1,0 +1,53 @@
+/* Photographer.css */
+.photographer-bio,
+.portfolio-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.bio-section,
+.stat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bio-label,
+.stat-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #F5A623;  /* Kodak yellow */
+  font-weight: 400;
+}
+
+.bio-value,
+.stat-value {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 300;
+}
+
+/* Contact */
+.photographer-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.contact-item {
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.contact-item:hover {
+  color: #F5A623;  /* Kodak yellow on hover */
+}
+
+.contact-divider {
+  color: rgba(255, 255, 255, 0.2);
+}

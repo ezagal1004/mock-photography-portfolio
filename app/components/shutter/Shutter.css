@@ -1,0 +1,200 @@
+/* app/components/shutter/Shutter.css */
+
+/* Shutter Circle */
+.shutter-circle {
+  --size: 300px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #2a2a2a 60%, #000);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 0 0 8px rgba(255, 255, 255, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.shutter-circle:hover {
+  box-shadow: 
+    0 0 0 8px rgba(255, 255, 255, 0.08),
+    0 25px 70px rgba(0, 0, 0, 0.9);
+}
+
+
+/* Shutter flaps */
+.flap {
+  position: absolute;
+  width: 150vmax;
+  height: 150vmax;
+  bottom: 50%;
+  right: 50%;
+  background: linear-gradient(35deg, #555, black);
+  border: solid 2px #999;
+  transform-origin: bottom right;
+  will-change: transform;
+  pointer-events: none;
+  --p: calc(var(--i) / var(--flaps));
+  /* Start in CLOSED position */
+  transform: rotate(-0.25turn) rotate(calc(1turn * var(--p))) skewX(30deg)
+    translateX(0%) translateY(0%);
+}
+
+.shutter.active .flap {
+  animation: shutter-open 0.8s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+}
+
+/* Only animate close if it's been interacted with */
+.shutter.interacted:not(.active) .flap {
+  animation: shutter-close 0.8s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+}
+
+@keyframes shutter-open {
+  0% {
+    transform: rotate(-0.25turn) rotate(calc(1turn * var(--p))) skewX(30deg)
+      translateX(0%) translateY(0%);
+  }
+  100% {
+    transform: rotate(-0.5turn) rotate(calc(1turn * var(--p))) skewX(30deg)
+      translateX(-100%) translateY(90%);
+  }
+}
+
+@keyframes shutter-close {
+  0% {
+    transform: rotate(-0.5turn) rotate(calc(1turn * var(--p))) skewX(30deg)
+      translateX(-100%) translateY(90%);
+  }
+  100% {
+    transform: rotate(-0.25turn) rotate(calc(1turn * var(--p))) skewX(30deg)
+      translateX(0%) translateY(0%);
+  }
+}
+
+.lens-text {
+  fill: #F5A623;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.rotating-text {
+  animation: rotate-text 30s linear infinite;
+}
+
+@keyframes rotate-text {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shutter Hero Container */
+.shutter-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Image behind shutter */
+.shutter-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1; /* Behind shutter */
+}
+
+.shutter-image img {
+  border-radius: 50%;
+}
+
+/* Shutter wrapper - MUST be above image */
+.shutter {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2; /* Above image */
+}
+
+/* Lens ring should be highest */
+.lens-ring {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  pointer-events: none;
+  z-index: 5; /* Above everything */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fullscreen view */
+.fullscreen-photo-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo-details {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  z-index: 10;
+}
+
+.photo-details h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.2em;
+}
+
+.photo-details p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+}
+
+.photo-details button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 12px 32px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  transition: all 0.3s ease;
+}
+
+.photo-details button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #F5A623;
+  color: #F5A623;
+}
+
+.shutter-image-grid-mode img {
+  object-fit: cover !important;
+  width: 100%;
+  height: 100%;
+}

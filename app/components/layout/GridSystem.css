@@ -1,0 +1,33 @@
+.grid-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  padding: 0 80px;
+}
+
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  padding: 0 80px;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.grid-column {
+  background: rgba(255, 0, 0, 0.1);
+  border-left: 1px solid rgba(255, 0, 0, 0.3);
+  border-right: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.grid-item {
+  position: relative;
+}
